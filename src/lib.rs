@@ -4,6 +4,8 @@
 //! [`Lm`] loads a llama/qwen2/qwen3/gemma3/phi2 GGUF plus its tokenizer and
 //! exposes [`Lm::hide`] and [`Lm::reveal`].
 
+mod args;
 mod lm;
 
-pub use lm::Lm;
+pub use args::*;
+pub use lm::*;

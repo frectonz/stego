@@ -1,0 +1,24 @@
+[package]
+name = "stego"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+candle-core = "0.11.0"
+candle-transformers = "0.11.0"
+clap = { version = "4.6.4", features = ["derive"] }
+color-eyre = "0.6.5"
+hf-hub = { version = "0.4.3", default-features = false, features = ["ureq"] }
+tokenizers = "0.23.1"
+
+# Apple GPU acceleration; only builds on macOS, so it stays off everywhere else.
+[target.'cfg(target_os = "macos")'.dependencies]
+candle-core = { version = "0.11.0", features = ["metal"] }
+candle-transformers = { version = "0.11.0", features = ["metal"] }
+
+# Keep inference fast (opt-level 3) but strip symbols and LTO for a lean binary.
+[profile.release]
+strip = true
+lto = "thin"
+codegen-units = 1
+panic = "abort"

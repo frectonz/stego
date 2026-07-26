@@ -1,0 +1,6 @@
+target/
+models/
+.direnv
+*.pdf
+*.html
+*.txt

@@ -3,6 +3,7 @@ name = "stego"
 version = "0.1.0"
 edition = "2024"
 repository = "https://github.com/frectonz/stego"
+license = "MIT"
 
 [dependencies]
 candle-core = "0.11.0"

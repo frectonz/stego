@@ -30,16 +30,9 @@ impl Cmd {
 
 #[derive(Args)]
 pub struct Io {
-    /// Secret prompt k: the opening of the cover text, which the model continues
-    /// (a continuation seed, not an instruction — these are base models). It is
-    /// the key, and must be identical on encode and decode.
+    /// Secret prompt k: the opening of the cover text, which the model continues.
     #[arg(short, long)]
     pub key: String,
-
-    /// Optional context prompt k' placed before the secret to improve quality.
-    /// Must also be identical on both sides.
-    #[arg(long, default_value = "")]
-    pub kprime: String,
 
     /// Which model to use. Its GGUF and tokenizer are fetched from Hugging Face
     /// on first use and cached under ~/.cache/huggingface. Must match on both ends.

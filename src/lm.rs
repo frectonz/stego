@@ -40,6 +40,10 @@ impl Lm {
         tokens
     }
 
+    fn bare_prefix(&self) -> Vec<TokenId> {
+        vec![self.model.lead_token()]
+    }
+
     fn measure_ranks(&mut self, prefix: Vec<TokenId>, tokens: Vec<TokenId>) -> Result<Vec<Rank>> {
         let mut pass = Pass::new(&mut self.model, prefix)?;
         let mut ranks = Vec::with_capacity(tokens.len());
@@ -75,12 +79,11 @@ impl Lm {
         Ok(out)
     }
 
-    pub fn hide(&mut self, secret: &str, key: &str, kprime: &str) -> Result<String> {
+    pub fn hide(&mut self, secret: &str, key: &str) -> Result<String> {
         let secret_tokens = self.content_tokens(secret)?;
         let key_tokens = self.content_tokens(key)?;
-        let kprime_tokens = self.content_tokens(kprime)?;
 
-        let e_prefix = self.prefix_lead(kprime_tokens);
+        let e_prefix = self.bare_prefix();
         let mut ranks = self.measure_ranks(e_prefix, secret_tokens)?;
 
         ranks.reverse();
@@ -91,17 +94,16 @@ impl Lm {
         self.detokenize(stego_tokens)
     }
 
-    pub fn reveal(&mut self, stego: &str, key: &str, kprime: &str) -> Result<String> {
+    pub fn reveal(&mut self, stego: &str, key: &str) -> Result<String> {
         let stego_tokens = self.content_tokens(stego)?;
         let key_tokens = self.content_tokens(key)?;
-        let kprime_tokens = self.content_tokens(kprime)?;
 
         let s_prefix = self.prefix_lead(key_tokens);
         let mut ranks = self.measure_ranks(s_prefix, stego_tokens)?;
 
         ranks.reverse();
 
-        let e_prefix = self.prefix_lead(kprime_tokens);
+        let e_prefix = self.bare_prefix();
         let secret_tokens = self.generate(e_prefix, ranks)?;
 
         self.detokenize(secret_tokens)

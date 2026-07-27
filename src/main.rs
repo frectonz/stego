@@ -17,18 +17,17 @@ fn main() -> Result<()> {
             let secret = io.read_input()?;
             let secret = secret.trim();
 
-            let stego = lm.hide(secret, &io.key, &io.kprime)?;
+            let stego = lm.hide(secret, &io.key)?;
             io.write_output(&stego)?;
 
-            let recovered = lm.reveal(&stego, &io.key, &io.kprime)?;
+            let recovered = lm.reveal(&stego, &io.key)?;
             if recovered != secret {
                 bail!("self-check failed: this cover text does not re-tokenize cleanly");
             }
         }
         Cmd::Decode(io) => {
             let stego = io.read_input()?;
-            let stego = stego.trim_end_matches('\n');
-            let secret = lm.reveal(stego, &io.key, &io.kprime)?;
+            let secret = lm.reveal(&stego, &io.key)?;
             io.write_output(&secret)?;
         }
     }

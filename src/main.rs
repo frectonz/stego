@@ -16,15 +16,14 @@ fn main() -> Result<()> {
         Cmd::Encode(io) => {
             let secret = io.read_input()?;
             let secret = secret.trim();
+
             let stego = lm.hide(secret, &io.key, &io.kprime)?;
+            io.write_output(&stego)?;
 
             let recovered = lm.reveal(&stego, &io.key, &io.kprime)?;
-
             if recovered != secret {
                 bail!("self-check failed: this cover text does not re-tokenize cleanly");
             }
-
-            io.write_output(&stego)?;
         }
         Cmd::Decode(io) => {
             let stego = io.read_input()?;
